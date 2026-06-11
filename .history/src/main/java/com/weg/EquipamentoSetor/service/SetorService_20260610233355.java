@@ -1,0 +1,23 @@
+package com.weg.EquipamentoSetor.service;
+
+import org.springframework.stereotype.Service;
+
+import com.weg.EquipamentoSetor.dto.setordto.SetorCreateDto;
+import com.weg.EquipamentoSetor.mapper.SetorMapper;
+import com.weg.EquipamentoSetor.repository.SetorRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class SetorService {
+    
+    private final SetorRepository setorRepository;
+    private final SetorMapper setorMapper;
+
+    public SetorResponseDto create(SetorCreateDto dto) {
+        if (setorRepository.existsByNome(dto.nome())) {
+            throw new RuntimeException("Já existe um setor com esse nome!");
+        }
+    }
+}

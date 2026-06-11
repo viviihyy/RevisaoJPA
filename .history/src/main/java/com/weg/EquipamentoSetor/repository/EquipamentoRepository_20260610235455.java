@@ -1,0 +1,17 @@
+package com.weg.EquipamentoSetor.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import com.weg.EquipamentoSetor.model.Equipamento;
+
+@Repository
+public interface EquipamentoRepository extends JpaRepository<Equipamento, Long> {
+    
+    boolean existsByNumeroSerie(String numeroSerie);
+
+    @Query(value = """
+            SELECT e.nome AS nomeEquipamento, e.valor AS 
+            """, nativeQuery = true)
+}

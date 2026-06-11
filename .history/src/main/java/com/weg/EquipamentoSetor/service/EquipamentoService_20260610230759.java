@@ -1,0 +1,30 @@
+package com.weg.EquipamentoSetor.service;
+
+import org.springframework.stereotype.Service;
+
+import com.weg.EquipamentoSetor.dto.equipamentodto.EquipamentoCreateDto;
+import com.weg.EquipamentoSetor.dto.equipamentodto.EquipamentoResponseDto;
+import com.weg.EquipamentoSetor.mapper.EquipamentoMapper;
+import com.weg.EquipamentoSetor.model.Setor;
+import com.weg.EquipamentoSetor.repository.EquipamentoRepository;
+import com.weg.EquipamentoSetor.repository.SetorRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class EquipamentoService {
+    
+    private final EquipamentoRepository equipamentoRepository;
+    private final SetorRepository setorRepository;
+    private final EquipamentoMapper equipamentoMapper;
+
+    public EquipamentoResponseDto create(EquipamentoCreateDto dto) {
+        Setor setor = setorRepository.findById(dto.setorId())
+            .orElseThrow(() -> new RuntimeException("Setor não encontrado!"));
+
+        if (equipamentoRepository.existsByNumeroSerie(dto.numeroSerie())) {
+            throw new RuntimeException()
+        }
+    }
+}

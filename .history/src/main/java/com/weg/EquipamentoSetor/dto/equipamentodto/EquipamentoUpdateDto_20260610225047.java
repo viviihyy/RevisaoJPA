@@ -1,0 +1,15 @@
+package com.weg.EquipamentoSetor.dto.equipamentodto;
+
+import java.math.BigDecimal;
+
+import jakarta.validation.constraints.NotBlank;
+
+public record EquipamentoUpdateDto(
+    @NotBlank String nome,
+    @NotBlank String descricao,
+    @NotBlank String numeroSerie,
+    @NotNull BigDecimal valo,
+    @NotBlank String status
+) {
+    
+}

@@ -1,0 +1,12 @@
+package com.weg.EquipamentoSetor.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.weg.EquipamentoSetor.model.Equipamento;
+
+@Repository
+public interface EquipamentoRepository extends JpaRepository<Equipamento, Long> {
+    
+    boolean existsByNumeroSeri
+}

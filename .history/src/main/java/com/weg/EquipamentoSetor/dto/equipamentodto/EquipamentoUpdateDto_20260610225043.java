@@ -1,0 +1,13 @@
+package com.weg.EquipamentoSetor.dto.equipamentodto;
+
+import java.math.BigDecimal;
+
+public record EquipamentoUpdateDto(
+    @NotBlank String nome,
+    @NotBlank String descricao,
+    @NotBlank String numeroSerie,
+    @NotNull BigDecimal valo,
+    @NotBlank String status
+) {
+    
+}

@@ -1,0 +1,13 @@
+package com.weg.EquipamentoSetor.dto.equipamentodto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+public record EquipamentoCreateDto(
+    @NotBlank String nome,
+    @NotBlank String descricao,
+    @NotBlank String numeroSerie,
+    @NotNull 
+) {
+    
+}

@@ -1,0 +1,14 @@
+package com.weg.EquipamentoSetor.mapper;
+
+import org.springframework.stereotype.Component;
+
+import com.weg.EquipamentoSetor.dto.equipamentodto.EquipamentoCreateDto;
+import com.weg.EquipamentoSetor.model.Equipamento;
+
+@Component
+public class EquipamentoMapper {
+    
+    public Equipamento toEntity (EquipamentoCreateDto dto) {
+        return new Equipamento()
+    }
+}

@@ -1,0 +1,39 @@
+package com.weg.EquipamentoSetor.service;
+
+import java.time.LocalDate;
+
+import org.springframework.stereotype.Service;
+
+import com.weg.EquipamentoSetor.dto.equipamentodto.EquipamentoCreateDto;
+import com.weg.EquipamentoSetor.dto.equipamentodto.EquipamentoResponseDto;
+import com.weg.EquipamentoSetor.mapper.EquipamentoMapper;
+import com.weg.EquipamentoSetor.model.Equipamento;
+import com.weg.EquipamentoSetor.model.Setor;
+import com.weg.EquipamentoSetor.repository.EquipamentoRepository;
+import com.weg.EquipamentoSetor.repository.SetorRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class EquipamentoService {
+    
+    private final EquipamentoRepository equipamentoRepository;
+    private final SetorRepository setorRepository;
+    private final EquipamentoMapper equipamentoMapper;
+
+    public EquipamentoResponseDto create(EquipamentoCreateDto dto) {
+        Setor setor = setorRepository.findById(dto.setorId())
+            .orElseThrow(() -> new RuntimeException("Setor não encontrado!"));
+
+        if (equipamentoRepository.existsByNumeroSerie(dto.numeroSerie())) {
+            throw new RuntimeException("Há um equipamento já cadastrado nesse numero de série");
+        }
+
+        Equipamento equipamento = new Equipamento();
+        equipamento.setDataAquisicao(LocalDate.now());
+        equipamento.setSetor(setor);
+
+        return equipamentoMapper.toResponse(equipamentoRepository.save(equipamentoMapper.toEntity(equipamento)));
+    }
+}
